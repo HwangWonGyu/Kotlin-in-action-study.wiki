@@ -449,6 +449,31 @@ fun main() {
 }
 ```
 
+### 객체 식 : 익명 내부 클래스
+
+```
+interface Sender {
+    fun send()
+}
+
+fun sendSend(sender: Sender) = sender.send()
+
+fun main() {
+    sendSend(object : Sender {
+        override fun send() {
+          TODO("Not yet implemented")
+        }
+    })
+}
+```
+object : className() {} 로 익명 내부 클래스를 정의할 수 있다.
+주로 메서드에 넘겨줄 객체를 즉시 생성할 때 사용된다.
+이 경우 object는 싱글톤을 보장하지 않는다. 호출될 때 마다 새로운 object를 생성한다. 
+
+
+***
+
+
 **추가** **참고자료**
 
 [https://pompitzz.github.io/blog/Kotlin/kotlinInAction.html#컬렉션-함수형-api](https://pompitzz.github.io/blog/Kotlin/kotlinInAction.html#%E1%84%8F%E1%85%A5%E1%86%AF%E1%84%85%E1%85%A6%E1%86%A8%E1%84%89%E1%85%A7%E1%86%AB-%E1%84%92%E1%85%A1%E1%86%B7%E1%84%89%E1%85%AE%E1%84%92%E1%85%A7%E1%86%BC-api)
